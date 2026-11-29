@@ -1,4 +1,6 @@
-# StreamSphere PoC
+# StreamSphere
+
+**AI-Powered Media & Entertainment Streaming Platform**
 
 Proof of Concept for **MSIT 620 — Advanced Organization of Database** Group 3.
 

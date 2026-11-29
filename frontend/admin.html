@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StreamSphere PoC — Admin</title>
+  <title>StreamSphere — Admin</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <div class="shell">
     <div class="nav">
-      <div class="brand">Stream<span>Sphere</span> Admin</div>
+      <a class="brand" href="/admin" aria-label="StreamSphere admin">
+        <img class="nav-banner" src="/static/assets/banner.png" alt="StreamSphere">
+      </a>
       <div class="nav-actions">
         <a class="btn secondary" href="/">Catalog</a>
         <button class="btn secondary" id="logout-btn">Logout</button>
@@ -37,6 +39,7 @@
           <label>Title <input name="title" required></label>
           <label>Genres (comma-separated) <input name="genres" placeholder="Action, Science Fiction"></label>
           <label>Year <input name="release_year" type="number"></label>
+          <label>Poster image URL <input name="poster_url" type="url" placeholder="https://image.tmdb.org/t/p/w500/..."></label>
           <label>Description <textarea name="description" rows="3"></textarea></label>
           <button class="btn" type="submit">Save to MongoDB</button>
         </form>
@@ -130,6 +133,7 @@
             title: form.get("title"),
             genres,
             release_year: form.get("release_year") ? Number(form.get("release_year")) : null,
+            poster_url: form.get("poster_url") || null,
             description: form.get("description"),
           }),
         });

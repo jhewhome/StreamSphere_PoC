@@ -30,11 +30,11 @@ from app.services import (
 )
 
 app = FastAPI(
-    title="StreamSphere PoC API",
+    title="StreamSphere API",
     description=(
-        "Proof of Concept for StreamSphere polyglot persistence "
-        "(PostgreSQL + MongoDB), REST API integration, external TMDB import, "
-        "and basic data governance controls."
+        "StreamSphere — AI-Powered Media & Entertainment Streaming Platform. "
+        "PoC API for polyglot persistence (PostgreSQL + MongoDB), REST integration, "
+        "TMDB import, and basic data governance controls."
     ),
     version="1.0.0",
 )

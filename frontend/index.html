@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StreamSphere PoC — Catalog</title>
+  <title>StreamSphere — Catalog</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <div class="shell">
     <div class="nav">
-      <div class="brand">Stream<span>Sphere</span> PoC</div>
+      <a class="brand" href="/" aria-label="StreamSphere home">
+        <img class="nav-banner" src="/static/assets/banner.png" alt="StreamSphere">
+      </a>
       <div class="nav-actions">
         <span id="who" class="muted"></span>
         <a class="btn secondary" href="/admin" id="admin-link" hidden>Admin</a>
@@ -18,10 +20,8 @@
     </div>
 
     <div class="hero">
-      <h1>Movie discovery prototype</h1>
       <p>
-        Recommendations join PostgreSQL genre preferences with MongoDB movie metadata
-        using a shared <code>movie_id</code> — the PoC proof of polyglot persistence.
+        Personalized discovery powered by polyglot persistence (PostgreSQL + MongoDB).
       </p>
     </div>
 

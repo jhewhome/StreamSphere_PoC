@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>StreamSphere PoC Demo Cue Card</title>
+<style>
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.35; margin: 18mm; color: #111; }
+h1 { font-size: 18pt; margin: 0 0 8pt; }
+h2 { font-size: 13pt; margin: 14pt 0 6pt; }
+pre { background: #f4f4f4; border: 1px solid #ddd; padding: 8pt; font-size: 9.5pt; white-space: pre-wrap; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #ccc; margin: 12pt 0; }
+ul { margin: 4pt 0 8pt 18pt; }
+p { margin: 4pt 0; }
+</style>
+</head>
+<body>
+<h1>StreamSphere PoC — 1-Page Demo Cue Card</h1>
+<p><strong>Use during oral presentation / recording (about 3–5 minutes).</strong>  </p>
+<p>Accounts: <code>viewer1 / viewer123</code> · <code>admin / admin123</code>  </p>
+<p>App: http://localhost:8000 · API docs: http://localhost:8000/docs</p>
+<hr/>
+<h2>Before you start (30 sec)</h2>
+<pre>
+cd &quot;D:\MSIT\Subjects\AODB\Group Project\StreamSphere_PoC&quot;
+docker compose ps
+</pre>
+<p>Say: “Our PoC is running with PostgreSQL, MongoDB, and a REST API. This is a focused prototype, not the full TO-BE stack.”</p>
+<hr/>
+<h2>1) Live Demo — transaction processed (≈90 sec)</h2>
+<p><strong>Do</strong></p>
+<p>Open http://localhost:8000/login → sign in as <code>viewer1</code></p>
+<p>Show <strong>Recommendations</strong> (scores visible)</p>
+<p>Click <strong>Mark watched</strong> or <strong>Rate 5★</strong> on one title</p>
+<p>Open <strong>History</strong> and show the new record</p>
+<p><strong>Say</strong></p>
+<p>&gt; “This is our transaction flow. The REST API receives the request, writes viewing or rating data to PostgreSQL, confirms the movie exists in MongoDB using a shared movie_id, and returns the result to the UI.”</p>
+<p><strong>Optional API proof</strong></p>
+<ul>
+<li>In <code>/docs</code>, run <code>POST /api/users/2/ratings</code> with <code>{&quot;movie_id&quot;:110,&quot;rating&quot;:5}</code></li>
+<li>Then <code>GET /api/users/2/history</code></li>
+</ul>
+<hr/>
+<h2>2) Logs — audit trail (≈45 sec)</h2>
+<p><strong>Do</strong></p>
+<p>Login as <code>admin</code> → http://localhost:8000/admin</p>
+<p>Import a movie (manual form is fine)</p>
+<p>Show <strong>Audit logs</strong> (<code>LOGIN</code>, <code>MOVIE_IMPORT</code>, etc.)</p>
+<p><strong>Or terminal</strong></p>
+<pre>
+docker exec -it streamsphere-postgres psql -U streamsphere -d streamsphere -c &quot;SELECT log_id, user_id, action, details, created_at FROM audit_logs ORDER BY log_id DESC LIMIT 8;&quot;
+</pre>
+<p><strong>Say</strong></p>
+<p>&gt; “For governance evidence, important actions are written to PostgreSQL audit_logs. This shows who did what and when.”</p>
+<p><strong>If asked about Kafka</strong></p>
+<p>&gt; “Kafka event streaming is part of our full TO-BE architecture. It is outside this initial PoC scope. Here we demonstrate audit logging in PostgreSQL.”</p>
+<hr/>
+<h2>3) Metrics — response time / query performance (≈45 sec)</h2>
+<p><strong>Do (easiest)</strong></p>
+<p>Open http://localhost:8000/docs</p>
+<p>Authorize as viewer</p>
+<p>Call <code>GET /api/users/2/recommendations</code></p>
+<p>Point to <code>elapsed_ms</code> in the response</p>
+<p><strong>Optional stronger proof</strong></p>
+<ul>
+<li>Browser DevTools → Network → show request duration  </li>
+<li>Or:</li>
+</ul>
+<pre>
+docker exec -it streamsphere-postgres psql -U streamsphere -d streamsphere -c &quot;EXPLAIN ANALYZE SELECT preferred_genre FROM user_preferences WHERE user_id = 2;&quot;
+</pre>
+<p><strong>Say</strong></p>
+<p>&gt; “We measure recommendation processing time through the API. In our local run, elapsed_ms was about 25 to 30 milliseconds. This is PoC-scale evidence, not a production load test.”</p>
+<hr/>
+<h2>Closing line (≈20 sec)</h2>
+<p>&gt; “This PoC validates three goals from our roadmap: polyglot persistence with PostgreSQL and MongoDB, REST API integration, and basic recommendation ranking. Broader components such as Redis, vector search, and Kafka remain in the TO-BE design for later implementation.”</p>
+<hr/>
+<h2>Quick fallback if UI fails</h2>
+<p><code>docker compose up -d</code></p>
+<p>Use only http://localhost:8000/docs</p>
+<p>Sequence: <code>POST /api/login</code> → recommendations → rating → admin audit-logs → polyglot-proof</p>
+</body>
+</html>
